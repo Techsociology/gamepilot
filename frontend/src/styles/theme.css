@@ -1,0 +1,322 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+/* ─── CYBERPUNK / NEON DARK ────────────────────────────────────────── */
+:root {
+  --bg:          #0a0b11;
+  --bg-soft:     #111320;
+  --text:        #e2e4f0;
+  --muted:       #8c93be;
+  --border:      #1e2240;
+  --border-glow: #00ffe780;
+
+  --cyan:        #00ffe7;
+  --violet:      #8b5cf6;
+
+  --accent-from: #00ffe7;
+  --accent-mid:  #8b5cf6;
+  --accent-to:   #ff2d78;
+
+  --gradient:      linear-gradient(135deg, var(--accent-from), var(--accent-mid), var(--accent-to));
+  --gradient-soft: linear-gradient(135deg, rgba(0,255,231,.07), rgba(255,45,120,.07));
+
+  --radius:   10px;
+  --shadow:   0 0 0 1px #1e2240, 0 4px 24px rgba(0,255,231,.06);
+  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="light"] {
+  --bg:        #f0f2ff;
+  --bg-soft:   #ffffff;
+  --text:      #0a0b11;
+  --muted:     #5a5e80;
+  --border:    #c8ccec;
+  --border-glow: #8b5cf680;
+  --shadow:    0 0 0 1px #c8ccec, 0 4px 24px rgba(139,92,246,.08);
+  /* #5 — the neon --cyan (#00ffe7) has ~1.4:1 contrast against a white/light
+     background, so cyan text/icons were nearly invisible in light mode.
+     Swapped to a darker teal in this theme only (dark mode keeps the neon
+     cyan); ~4.6:1 contrast on white, still reads as "cyan" not blue. */
+  --cyan:      #0891a8;
+}
+
+/* ─── RESET ─────────────────────────────────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:lang(fa), :lang(ar) {
+  font-family: 'Vazirmatn', 'Rajdhani', system-ui, sans-serif;
+}
+
+/* NOTE: a `:lang(en){font-size:17px}` rule used to live here to compensate for
+   Rajdhani reading smaller than Vazirmatn. It was dead code — body below sets
+   font-size:15px explicitly, which overrides the inherited value for every
+   element inside <body> (i.e. everything on screen), so the 17px on <html>
+   never actually applied to anything. Removed rather than left as a trap for
+   later. If EN vs FA sizing still feels off after the h1-h3 fix below, adjust
+   body's font-size directly per :lang() instead. */
+
+body {
+  font-family: 'Rajdhani', system-ui, sans-serif;
+  font-weight: 600;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: .01em;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3 {
+  font-family: 'Rajdhani', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+/* #1 fix — h1/h2/h3 had no explicit font-size, so they fell back to the
+   browser's UA default em sizing (h1≈2em/30px, h2≈1.5em/22.5px) on top of
+   body's 15px base. That's what made section titles look oversized while
+   the nav tabs (which set fontSize:13 inline) never moved — inline px
+   values don't inherit anything from h1-h3 or from :lang(en). Giving these
+   an explicit, moderate size fixes both the "too big" look and keeps every
+   text size intentional instead of browser-default. */
+h1 { font-size: 23px; }
+h2 { font-size: 20px; }
+h3 { font-size: 17px; }
+
+/* ─── BRAND ──────────────────────────────────────────────────────────── */
+.brand-gradient {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+/* ─── BUTTONS ────────────────────────────────────────────────────────── */
+.btn-gradient {
+  position: relative;
+  background: transparent;
+  color: var(--cyan);
+  border: 1.5px solid var(--cyan);
+  border-radius: var(--radius);
+  padding: 9px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: 'Rajdhani', inherit;
+  font-size: 14px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.btn-gradient:hover {
+  background: var(--cyan);
+  color: #0a0b11;
+  box-shadow: 0 0 16px var(--cyan), 0 0 32px rgba(0,255,231,.3);
+  transform: translateY(-1px);
+}
+.btn-gradient:active { transform: translateY(0) scale(0.98); opacity: .9; }
+
+.btn-ghost {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-family: 'Rajdhani', inherit;
+  font-size: 14px;
+  letter-spacing: .04em;
+  transition: var(--transition);
+}
+.btn-ghost:hover {
+  background: var(--gradient-soft);
+  border-color: var(--violet);
+  transform: translateY(-1px);
+}
+.btn-ghost:active { transform: translateY(0) scale(0.98); }
+
+/* ─── SCANLINE OVERLAY (subtle) ─────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,.06) 2px,
+    rgba(0,0,0,.06) 4px
+  );
+}
+
+/* ─── GRID BACKGROUND ────────────────────────────────────────────────── */
+.aurora {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+/* Grid lines */
+.aurora::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,255,231,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,231,.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+/* Glow blooms */
+.aurora span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: .12;
+  animation: aurora-drift 30s ease-in-out infinite alternate;
+}
+.aurora span:nth-child(1) {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, #00ffe7, transparent 70%);
+  top: -10%; left: -8%;
+  animation-delay: 0s;
+}
+.aurora span:nth-child(2) {
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, #ff2d78, transparent 70%);
+  top: 30%; right: -10%;
+  animation-delay: -11s;
+}
+.aurora span:nth-child(3) {
+  width: 600px; height: 350px;
+  background: radial-gradient(circle, #8b5cf6, transparent 70%);
+  bottom: -12%; left: 30%;
+  animation-delay: -22s;
+}
+@keyframes aurora-drift {
+  0%   { transform: translate(0,0) scale(1); }
+  50%  { transform: translate(3%,4%) scale(1.06); }
+  100% { transform: translate(-3%,-2%) scale(0.96); }
+}
+@media (prefers-reduced-motion: reduce) { .aurora span { animation: none; } }
+
+/* ─── CARDS ──────────────────────────────────────────────────────────── */
+.card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+/* top accent line */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan) 40%, transparent);
+  border-radius: var(--radius) var(--radius) 0 0;
+  opacity: .35;
+}
+
+/* ─── BADGES ─────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-family: 'Share Tech Mono', monospace;
+  /* #optimistic — same "smooth the change" idea as the dark/light toggle,
+     here for status swaps: the color jump between badge-pending/-accepted/
+     etc. now eases instead of hard-cutting, and it's what fades a badge to
+     .5 opacity while its update is in flight. */
+  transition: background .2s ease, color .2s ease, border-color .2s ease, opacity .2s ease;
+}
+.badge-pending     { background: rgba(251,191,36,.12); color: #fbbf24; border: 1px solid rgba(251,191,36,.3); }
+.badge-accepted,
+.badge-in_progress { background: rgba(0,255,231,.10); color: var(--cyan); border: 1px solid rgba(0,255,231,.3); }
+.badge-ready       { background: rgba(139,92,246,.12); color: #a78bfa; border: 1px solid rgba(139,92,246,.3); }
+.badge-rejected    { background: rgba(255,45,120,.10); color: #ff6096; border: 1px solid rgba(255,45,120,.3); }
+.badge-delivered   { background: rgba(74,222,128,.10); color: #4ade80; border: 1px solid rgba(74,222,128,.3); }
+
+/* ─── FORMS ──────────────────────────────────────────────────────────── */
+input, select, textarea {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: rgba(255,255,255,.05);
+  border-color: rgba(255,255,255,.12);
+  color: var(--text);
+  font: inherit;
+  transition: border-color .15s, box-shadow .15s;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 2px rgba(0,255,231,.12), 0 0 8px rgba(0,255,231,.15);
+}
+/* #2 — the closed <select> box picked up var(--text)/dark background fine,
+   but the native dropdown *list* (<option>s) is OS-rendered and defaults to
+   black-on-white regardless of the select's own styling unless option gets
+   its own colors — in dark mode that meant light text on a white popup,
+   i.e. invisible. Chrome/Firefox/Edge do respect color/background-color set
+   directly on <option>, so set them explicitly. */
+option {
+  background: var(--bg-soft);
+  color: var(--text);
+}
+label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 5px;
+  display: block;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+/* ─── TABLE ──────────────────────────────────────────────────────────── */
+table { width: 100%; border-collapse: collapse; }
+th, td {
+  padding: 10px 13px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--muted);
+  font-weight: 700;
+  font-family: 'Share Tech Mono', monospace;
+}
+tr:hover td { background: rgba(0,255,231,.03); }
+
+/* ─── THERMAL PRINT ──────────────────────────────────────────────────── */
+@media print {
+  body * { visibility: hidden; }
+  #thermal-receipt, #thermal-receipt * { visibility: visible; }
+  #thermal-receipt { position: absolute; left: 0; top: 0; width: 80mm; }
+}
+
+/* ─── SKELETON LOADING ───────────────────────────────────────────────── */
+.skeleton-pulse {
+  background: var(--border);
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: .5; }
+  50% { opacity: 1; }
+}
