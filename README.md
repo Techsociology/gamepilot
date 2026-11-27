@@ -8,6 +8,8 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-5-646cff?logo=vite&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-better--sqlite3-003b57?logo=sqlite&logoColor=white)
+[![Crowdin](https://badges.crowdin.net/gamepilot/localized.svg)](https://crowdin.com/project/gamepilot)
+
 
 Customers sign up, pick their console and the games they want (or describe a repair), and track the request. The shop owner accepts it, moves it through the queue, prints a thermal receipt and sees reports. Each shop runs its own copy with its own SQLite database.
 
@@ -29,10 +31,10 @@ Customers sign up, pick their console and the games they want (or describe a rep
 | Console models & storage | Owner defines models and storage options; customers choose from them |
 | Receipt editor | Customizable thermal receipt (logo, blocks, footer) with print-ready preview |
 | Reports | Request statistics for the shop over a chosen date range |
-| Backups | Optional scheduled SQLite backups, plus JSON export / import from the UI |
+| Backups | Optional scheduled SQLite backups, plus JSON export/import from the UI |
 | User management | Owner can list and manage accounts; tokens are revocable |
 | First-run guide | After setup, a three-step guide for models & storage, receipt and games |
-| English + Persian | RTL-aware UI; translations managed on Crowdin |
+| languages | RTL-aware UI; translations managed on Crowdin |
 | Light / Dark theme | Persisted per browser |
 
 <p align="center">
@@ -83,7 +85,7 @@ npm install
 npm run dev
 ```
 
-The `.env` file matters: without it the frontend starts in demo mode (data kept in the browser, no backend).
+The `.env` file matters: without it, the frontend starts in demo mode (data kept in the browser, no backend).
 
 The Vite dev server proxies `/api` to the backend, so both terminals must stay open.
 
@@ -187,7 +189,9 @@ crowdin.yml             Crowdin file mapping
 
 ## 🌍 Translations
 
-`frontend/locales/en.json` is the source. A GitHub Action uploads it to Crowdin when it changes and commits the latest translations back to the repository (weekly, or on demand). A language is offered in the UI once at least 70% of it is translated; missing strings fall back to English. See [CONTRIBUTING.md](./CONTRIBUTING.md) to help translate.
+`frontend/locales/en.json` is the source. A GitHub Action uploads it to [Crowdin](https://crowdin.com/project/gamepilot) when it changes and commits the latest translations back to the repository (weekly, or on demand). A language is offered in the UI once at least 70% of it is translated; missing strings fall back to English. See [CONTRIBUTING.md](./CONTRIBUTING.md) to help translating.
+
+- Missing language? Open an issue or ask on Crowdin, and it will be added.
 
 ---
 
